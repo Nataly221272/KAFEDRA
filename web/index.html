@@ -15,6 +15,16 @@
     <div class="dates"><button id="prev" aria-label="Назад">←</button><input id="date" aria-label="Дата" type="date" min="2026-09-01" max="2026-12-31" value="2026-09-07"><button id="next" aria-label="Вперёд">→</button></div>
   </section>
   <section id="list" aria-live="polite">Загрузка расписания…</section>
+<details>
+  <summary>Обновить данные из Excel и Word</summary>
+  <form id="upload">
+    <p>Семестр S1 · 1 сентября — 31 декабря 2026 года. Только демонстрационные данные. До 4 МБ на комплект.</p>
+    <label>План нагрузки (.xlsx)<input name="plan" type="file" accept=".xlsx" required></label>
+    <label>Расписание (.docx)<input name="schedule" type="file" accept=".docx" required></label>
+    <button type="submit">Обновить расписание</button>
+    <output id="message" aria-live="polite"></output>
+  </form>
+</details>
   <footer>Демонстрационные данные · Одна пара — два академических часа</footer>
 </main>
 <script src="schedule.js"></script>

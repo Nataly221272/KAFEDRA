@@ -36,3 +36,14 @@ article{grid-template-columns:80px 1fr;padding:14px 12px;gap:10px;font-size:15px
 article span{font-size:13px}article span:last-child{justify-self:start}
 small{font-size:11px;text-align:right}header strong{letter-spacing:1px;font-size:14px}
 }
+details{margin-top:28px;padding:16px 18px;border:1px solid #ccd7df;border-radius:10px;background:white}
+summary{color:#116a60;font-weight:600;cursor:pointer}
+form{display:grid;gap:14px;margin-top:12px}
+form p{border:0;margin:0;padding:0;font-size:14px;color:#52697a}
+form label{align-items:flex-start;flex-direction:column;gap:4px}
+form input{width:100%;min-width:0}
+form button{background:#116a60;color:white;justify-self:start}
+form button:hover{background:#17493f}
+form>*{min-width:0}
+output{color:#116a60}
+output.error{color:#a32422}
