@@ -67,13 +67,47 @@ async function start() {
   const response = await fetch("/schedule.json");
   if (!response.ok) throw new Error();
   const data = await response.json();
-  lessons = data.lessons;
-  for (const code of data.teachers) teacher.add(new Option(code,code));
+  displayData(data);
   teacher.onchange = date.onchange = render;
   el("day").onclick = () => {weekly = false; render();};
   el("week").onclick = () => {weekly = true; render();};
   el("prev").onclick = () => move(-1);
   el("next").onclick = () => move(1);
-  render();
 }
 start().catch(() => {list.textContent = "Не удалось загрузить расписание. Обновите страницу.";});
+
+function displayData(data) {
+  const previous = teacher.value;
+  lessons = data.lessons;
+  teacher.replaceChildren();
+  for (const code of data.teachers) teacher.add(new Option(code,code));
+  if (data.teachers.includes(previous)) teacher.value = previous;
+  render();
+}
+el("upload").onsubmit = async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const submit = form.querySelector("button");
+  const msg = el("message");
+  submit.disabled = true;
+  msg.textContent = "Читаем файлы…";
+  msg.className = "";
+  try {
+    const response = await fetch("/import", {
+      method:"POST", headers:{"X-Kafedra":"S1"}, body:new FormData(form)
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      msg.className = "error";
+      msg.textContent = data.error + " Данные не изменены.";
+      return;
+    }
+    displayData(data);
+    msg.textContent = "Данные обновлены. Строк плана: " + data.plan.length + ". Занятий: " + lessons.length + ".";
+  } catch {
+    msg.className = "error";
+    msg.textContent = "Не удалось получить ответ. Обновите страницу и проверьте расписание.";
+  } finally {
+    submit.disabled = false;
+  }
+};
