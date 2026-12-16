@@ -20,7 +20,7 @@
 
 ## Как запустить локально
 
-Проект находится на этапе планирования. Инструкция по запуску появится вместе с первой рабочей версией портала.
+Экран расписания доступен для проверки в ветке [feature/schedule-preview](https://github.com/Nataly221272/KAFEDRA/tree/feature/schedule-preview#как-запустить-локально). Инструкция по запуску находится в README этой ветки.
 
 ### Демо онлайн
 
@@ -84,6 +84,12 @@
 | [#4](https://github.com/Nataly221272/KAFEDRA/issues/4) | Составить календарный план разработки сайта | management |
 
 ---
+
+## Разработка и проверка
+
+- [Правила работы](AGENTS.md) и [обмен информацией](docs/communication-plan.md)
+- [Затраты времени](docs/budget.md) и [таблица ресурсов](https://github.com/users/Nataly221272/projects/3/views/6)
+- [Критерии готовности](docs/definition-of-done.md) и [проверка расписания](docs/test-plan.md)
 
 ## Возможности MVP
 

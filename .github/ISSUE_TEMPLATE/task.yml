@@ -1,0 +1,35 @@
+name: Задача
+description: Описать результат и способ его проверки
+labels:
+- development
+body:
+- type: textarea
+  id: field_1
+  attributes:
+    label: Цель
+  validations:
+    required: true
+- type: textarea
+  id: field_2
+  attributes:
+    label: Исходные данные и связанные задачи
+  validations:
+    required: true
+- type: textarea
+  id: field_3
+  attributes:
+    label: Ожидаемый результат
+  validations:
+    required: true
+- type: textarea
+  id: field_4
+  attributes:
+    label: Исполнитель и ограничения
+  validations:
+    required: true
+- type: textarea
+  id: field_5
+  attributes:
+    label: Критерии приёмки
+  validations:
+    required: true

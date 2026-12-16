@@ -1,0 +1,41 @@
+name: Ошибка
+description: Зафиксировать воспроизводимое отклонение
+labels:
+- bug
+body:
+- type: textarea
+  id: field_1
+  attributes:
+    label: Версия и окружение
+  validations:
+    required: true
+- type: textarea
+  id: field_2
+  attributes:
+    label: Обезличенный пример
+  validations:
+    required: true
+- type: textarea
+  id: field_3
+  attributes:
+    label: Шаги воспроизведения
+  validations:
+    required: true
+- type: textarea
+  id: field_4
+  attributes:
+    label: Ожидаемое поведение
+  validations:
+    required: true
+- type: textarea
+  id: field_5
+  attributes:
+    label: Фактическое поведение
+  validations:
+    required: true
+- type: textarea
+  id: field_6
+  attributes:
+    label: Влияние на работу
+  validations:
+    required: true
