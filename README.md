@@ -91,6 +91,12 @@
 - [Затраты времени](docs/budget.md) и [таблица ресурсов](https://github.com/users/Nataly221272/projects/3/views/6)
 - [Критерии готовности](docs/definition-of-done.md) и [проверка расписания](docs/test-plan.md)
 
+## Контроль качества
+
+- [Риски](docs/risk-register.md) и [изменения проекта](docs/change-register.md)
+- [Результаты проверки расписания](docs/performance.md)
+- [Версия с загрузкой Excel и Word](https://github.com/Nataly221272/KAFEDRA/tree/feature/file-import#как-запустить-локально) для локальной проверки
+
 ## Возможности MVP
 
 - **Расписание.** Просмотр занятий на день или неделю по данным из документа Word.
