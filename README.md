@@ -96,6 +96,12 @@ python preview.py
 
 ---
 
+## Разработка и проверка
+
+- [Правила работы](AGENTS.md) и [обмен информацией](docs/communication-plan.md)
+- [Затраты времени](docs/budget.md) и [таблица ресурсов](https://github.com/users/Nataly221272/projects/3/views/6)
+- [Критерии готовности](docs/definition-of-done.md) и [проверка расписания](docs/test-plan.md)
+
 ## Возможности MVP
 
 - **Расписание.** Просмотр занятий на день или неделю по данным из документа Word.

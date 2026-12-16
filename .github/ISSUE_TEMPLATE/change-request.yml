@@ -1,0 +1,35 @@
+name: Запрос на изменение
+description: Оценить изменение требований до начала работ
+labels:
+- management
+body:
+- type: textarea
+  id: field_1
+  attributes:
+    label: Какое требование меняется
+  validations:
+    required: true
+- type: textarea
+  id: field_2
+  attributes:
+    label: Причина изменения
+  validations:
+    required: true
+- type: textarea
+  id: field_3
+  attributes:
+    label: Предлагаемый вариант
+  validations:
+    required: true
+- type: textarea
+  id: field_4
+  attributes:
+    label: Влияние на сроки, затраты и проверки
+  validations:
+    required: true
+- type: textarea
+  id: field_5
+  attributes:
+    label: Решение руководителя и дата
+  validations:
+    required: false
