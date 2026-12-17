@@ -3,6 +3,7 @@ from datetime import datetime
 from io import BytesIO
 from zipfile import ZipFile
 
+from workload import semester_hours
 from docx import Document
 from openpyxl import load_workbook
 
@@ -79,4 +80,4 @@ def parse_pair(plan_file, schedule_file):
         lessons.append(dict(date=date, time=time, teacher=teacher, subject=subject, group=group, room=room))
     lessons.sort(key=lambda row: (row["date"], row["time"]))
     teachers = sorted({row["teacher"] for row in plan + lessons})
-    return dict(teachers=teachers, plan=plan, lessons=lessons)
+    return dict(teachers=teachers, plan=plan, lessons=lessons, workload=semester_hours(plan, lessons))

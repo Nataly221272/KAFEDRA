@@ -4,6 +4,44 @@ const list = el("list");
 const teacher = el("teacher");
 let lessons = [];
 let weekly = true;
+let workload = {};
+let section = "calendar";
+
+function renderHours() {
+  const data = workload[teacher.value];
+  const compare = section === "compare";
+  add(list, "h2", "Осенний семестр 2026");
+  const totals = add(list, "div", "");
+  totals.className = "totals";
+  for (const [label, hours] of [["План", data.plan], ["В расписании", data.scheduled]]) {
+    const tile = add(totals, "div", label);
+    add(tile, "strong", hours === null ? "Нет плана" : hours + " ч");
+  }
+  const rows = data.rows.filter(row => compare || row.plan !== null);
+  if (!rows.length) {
+    add(list, "p", "Для выбранного преподавателя нет строк в плане нагрузки.");
+    return;
+  }
+  const table = add(list, "table", "");
+  const header = table.createTHead().insertRow();
+  const columns = ["Дисциплина", "Группа", "План, ч"];
+  if (compare) columns.push("По расписанию, ч", "Разница, ч");
+  for (const label of columns) add(header, "th", label).scope = "col";
+  const body = table.createTBody();
+  for (const row of rows) {
+    const tr = body.insertRow();
+    const values = [row.subject === "БД" ? "Базы данных" : row.subject, row.group, row.plan ?? "Нет плана"];
+    const diff = row.difference;
+    if (compare) values.push(row.scheduled ?? "Нет занятий", diff === null ? "" : diff > 0 ? "+" + diff : diff);
+    values.forEach((value, i) => {
+      const cell = add(tr, "td", value);
+      cell.dataset.label = columns[i];
+      if (i === 4 && diff) cell.className = "deviation";
+    });
+  }
+  if (compare) add(list, "small", "Разница — часы по расписанию за вычетом плана. Если строка есть только в одном файле, разница не рассчитывается.");
+}
+
 
 // Dates are calendar days. UTC keeps the same date in every local time zone.
 function shift(s, delta) {
@@ -27,6 +65,10 @@ function add(parent, tag, text) {
 }
 function render() {
   list.replaceChildren();
+  document.querySelector(".bar").hidden = section !== "calendar";
+  document.querySelectorAll("nav button").forEach(button =>
+    button.setAttribute("aria-pressed", button.id === section));
+  if (section !== "calendar") return renderHours();
   el("week").setAttribute("aria-pressed", weekly);
   el("day").setAttribute("aria-pressed", !weekly);
   if (!date.value || !date.validity.valid) {
@@ -69,6 +111,9 @@ async function start() {
   const data = await response.json();
   displayData(data);
   teacher.onchange = date.onchange = render;
+  for (const button of document.querySelectorAll("nav button")) {
+    button.onclick = () => { section = button.id; render(); };
+  }
   el("day").onclick = () => {weekly = false; render();};
   el("week").onclick = () => {weekly = true; render();};
   el("prev").onclick = () => move(-1);
@@ -79,6 +124,7 @@ start().catch(() => {list.textContent = "Не удалось загрузить 
 function displayData(data) {
   const previous = teacher.value;
   lessons = data.lessons;
+  workload = data.workload;
   teacher.replaceChildren();
   for (const code of data.teachers) teacher.add(new Option(code,code));
   if (data.teachers.includes(previous)) teacher.value = previous;
