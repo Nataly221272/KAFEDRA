@@ -105,11 +105,49 @@ function move(direction) {
   date.value = target < date.min ? date.min : target > date.max ? date.max : target;
   render();
 }
+const pages = document.documentElement.hasAttribute("data-pages");
+let reader;
+
+async function readFiles(form) {
+  const files = new FormData(form);
+  if (!pages) {
+    const response = await fetch("/import", {
+      method:"POST", headers:{"X-Kafedra":"S1"}, body:files
+    });
+    return response.json();
+  }
+  const plan = files.get("plan");
+  const schedule = files.get("schedule");
+  if (plan.size + schedule.size > 4 * 1024 * 1024) {
+    return {error: "Размер комплекта превышает 4 МБ."};
+  }
+  if (!reader) {
+    el("message").textContent = "Загружаем модуль Python для первого импорта…";
+    reader = new Worker("worker.js");
+  }
+  const data = {plan: await plan.arrayBuffer(), schedule: await schedule.arrayBuffer()};
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(reject, 120000);
+    reader.onerror = reject;
+    reader.onmessage = event => {
+      clearTimeout(timeout);
+      if (event.data.failed) reject();
+      else resolve(event.data);
+    };
+    reader.postMessage(data, [data.plan, data.schedule]);
+  });
+}
+
 async function start() {
-  const response = await fetch("/schedule.json");
+  if (pages) {
+    el("storage").textContent = "Файлы обрабатываются в браузере. Обновите страницу, чтобы вернуть исходный пример.";
+    el("examples").hidden = false;
+  }
+  const response = await fetch("schedule.json");
   if (!response.ok) throw new Error();
   const data = await response.json();
   displayData(data);
+  el("upload").querySelector("button").disabled = false;
   teacher.onchange = date.onchange = render;
   for (const button of document.querySelectorAll("nav button")) {
     button.onclick = () => { section = button.id; render(); };
@@ -139,11 +177,8 @@ el("upload").onsubmit = async event => {
   msg.textContent = "Читаем файлы…";
   msg.className = "";
   try {
-    const response = await fetch("/import", {
-      method:"POST", headers:{"X-Kafedra":"S1"}, body:new FormData(form)
-    });
-    const data = await response.json();
-    if (!response.ok) {
+    const data = await readFiles(form);
+    if (data.error) {
       msg.className = "error";
       msg.textContent = data.error + " Данные не изменены.";
       return;
@@ -152,7 +187,9 @@ el("upload").onsubmit = async event => {
     msg.textContent = "Данные обновлены. Строк плана: " + data.plan.length + ". Занятий: " + lessons.length + ".";
   } catch {
     msg.className = "error";
-    msg.textContent = "Не удалось получить ответ. Обновите страницу и проверьте расписание.";
+    reader?.terminate();
+    reader = null;
+    msg.textContent = "Не удалось прочитать комплект. Проверьте подключение и повторите попытку. Данные не изменены.";
   } finally {
     submit.disabled = false;
   }
